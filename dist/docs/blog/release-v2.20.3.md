@@ -1,4 +1,4 @@
-We're excited to announce Bublik v2.20.2! <br />
+We're excited to announce Bublik v2.20.3! <br />
 This release adds an **iteration matrix**, lets you **classify results** across
 several runs from History and the Multiple runs page, and introduces **access
 tokens** for agents and scripts. The **Runs charts** are redesigned, the
@@ -39,7 +39,7 @@ dashboard.
 Open a test's iterations on the run page and click **Matrix** to see them as a
 grid of parameters, so failure patterns stand out.
 
-![Iteration matrix of a test](/bublik/docs/blog/img/matrix-view.webp)
+![Iteration matrix of a test](/docs/blog/img/matrix-view.webp)
 
 1. **List / Matrix.** Filters apply to both views, and the layout is kept in
    the URL.
@@ -56,7 +56,7 @@ grid of parameters, so failure patterns stand out.
 
 Click a cell to open its iterations:
 
-![A matrix cell's iterations picked for classification](/bublik/docs/blog/img/matrix-cell.webp)
+![A matrix cell's iterations picked for classification](/docs/blog/img/matrix-cell.webp)
 
 1. The cell's parameter values.
 2. **Click an iteration** to pick it. Picks from several cells and from the
@@ -71,7 +71,7 @@ hold results of several runs, picked on the **Multiple runs** page, in
 **History** or in the **iteration matrix**. Only failed or already classified
 results of one project can be picked.
 
-![Results of two runs picked on the Multiple runs page](/bublik/docs/blog/img/multiple-classify.webp)
+![Results of two runs picked on the Multiple runs page](/docs/blog/img/multiple-classify.webp)
 
 1. Each result names its **run**.
 2. **Click rows** to pick them, or use **Select All**.
@@ -82,7 +82,7 @@ results of one project can be picked.
 When the results come from several runs, **Match scope** in the form shows the
 rules it will write:
 
-![Classify form with the rules of one test path](/bublik/docs/blog/img/classify-form.webp)
+![Classify form with the rules of one test path](/docs/blog/img/classify-form.webp)
 
 1. **A card per test path.**
 2. **A rule per group of runs** with the same important tags.
@@ -93,7 +93,7 @@ The selection is classified all at once: every result, or none.
 In History, click a row in **List Of Results**, or a whole group in **Groups
 Of Results**:
 
-![Picking a group of results in History](/bublik/docs/blog/img/history-classify.webp)
+![Picking a group of results in History](/docs/blog/img/history-classify.webp)
 
 1. **Click a group** to pick all of its results.
 2. **Selected Results** lists the picks.
@@ -110,13 +110,13 @@ A personal access token lets an AI agent through the
 [MCP server](/configuration/mcp), a CI job or a script call Bublik with your
 permissions. Open **Settings → Access Tokens** from the account menu.
 
-![Creating an access token](/bublik/docs/blog/img/access-tokens.webp)
+![Creating an access token](/docs/blog/img/access-tokens.webp)
 
 1. **New token.**
 2. **Name** it after where it's used, such as `nightly-ci`.
 3. **Expires** in 7, 30 or 90 days, or **Never**.
 
-![A new access token with its setup snippets](/bublik/docs/blog/img/access-token-created.webp)
+![A new access token with its setup snippets](/docs/blog/img/access-token-created.webp)
 
 1. **Copy token.** It's shown **only once**.
 2. **MCP client setup** gives ready-to-copy MCP config and `curl` snippets.
@@ -125,7 +125,7 @@ permissions. Open **Settings → Access Tokens** from the account menu.
 
 Admins can see and revoke every user's tokens under **Admin → Access Tokens**:
 
-![Access tokens of all users in the admin section](/bublik/docs/blog/img/admin-tokens.webp)
+![Access tokens of all users in the admin section](/docs/blog/img/admin-tokens.webp)
 
 1. **Owner.**
 2. **Status**: Active, Expired or Revoked.
@@ -146,13 +146,13 @@ Good to know:
 
 **Runs → Charts** now shows runs and test results over time.
 
-![Runs charts grouped by day](/bublik/docs/blog/img/runs-charts.webp)
+![Runs charts grouped by day](/docs/blog/img/runs-charts.webp)
 
 1. **Group by** Day, Week or Month.
 2. **Overview**: runs by conclusion, tests, pass rate and NOK results.
 3. **Click a bar** to list its runs in a drawer.
 
-![Runs of one bar in a drawer](/bublik/docs/blog/img/runs-charts-drawer.webp)
+![Runs of one bar in a drawer](/docs/blog/img/runs-charts-drawer.webp)
 
 The two charts zoom and hover together.
 
@@ -160,7 +160,7 @@ The two charts zoom and hover together.
 
 The project picker is now a searchable list at the top of the sidebar.
 
-![Project switcher](/bublik/docs/blog/img/project-switcher.webp)
+![Project switcher](/docs/blog/img/project-switcher.webp)
 
 1. **Find project**, or press `P` anywhere.
 2. Each project's last run and run count.
@@ -179,7 +179,7 @@ with `Alt` and an arrow key. The order is kept in your browser.
 Runs metas and the History filters (tags, labels, branches, revisions,
 parameters) no longer split values and expressions into two fields.
 
-![Metas field with a value and an expression](/bublik/docs/blog/img/metas-filter.webp)
+![Metas field with a value and an expression](/docs/blog/img/metas-filter.webp)
 
 1. **Value / Expression.** Typing `&`, `|`, `!`, `(` or `)` switches to an
    expression.
@@ -276,11 +276,11 @@ docs, replacing the old help dialogs.
 - **Page layout.** On screens wider than 1920px, choose **Full width**, **Left
   sidebar** or **Centered** in **Settings → Appearance → Layout**.
 
-  ![Layout setting](/bublik/docs/blog/img/page-layout.webp)
+  ![Layout setting](/docs/blog/img/page-layout.webp)
 - **Log layouts.** **Settings → Preferences** sets the layout log links open
   in:
 
-  ![Log layout settings](/bublik/docs/blog/img/log-layout.webp)
+  ![Log layout settings](/docs/blog/img/log-layout.webp)
 
   1. **Default log layout**: Tree + info + log.
   2. **Log layout from Runs**: Tree + log.
@@ -297,8 +297,10 @@ docs, replacing the old help dialogs.
   `50m 12.345s`. A run over midnight is counted whole, and a run that has not
   finished shows only its dates.
 - **Dashboard.** Hover a badge cut by its column to see its whole value. NOK
-  badges take the run page's red, a `0` is outlined, and while the table has
-  a NOK column the other badge columns no longer take red. Executed
+  counts are amber, and a `0` is plain text that no longer links to the run.
+  To colour NOK counts red, as the run page does, turn on **Colour NOK counts
+  red** in **Settings → Preferences → Dashboard**. While the table has a NOK
+  column, no other badge column takes its colour or red. Executed
   percentages line up, and hovering a row no longer marks every cut cell in
   it.
 - **Rules.** Edit and Duplicate show the saved values, Duplicate keeps the
@@ -319,8 +321,8 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 
 1. `cd bublik`
 2. `git remote update`
-3. `git checkout v2.20.2`
-4. `./scripts/deploy --steps django_settings celery_service nginx_conf migrate_db run_side_servers run_services`
+3. `git checkout v2.20.3`
+4. `./scripts/deploy --steps pip_requirements django_settings celery_service nginx_conf migrate_db run_side_servers run_services`
 
 ### Frontend Update
 
@@ -328,7 +330,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 2. Synchronize the mirrors
 3. `cd bublik-ui`
 4. `git remote update`
-5. `git checkout v2.20.2`
+5. `git checkout v2.20.3`
 
 ### Documentation Update
 
@@ -336,7 +338,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 2. Synchronize the mirrors
 3. `cd bublik-docs`
 4. `git remote update`
-5. `git checkout v2.20.2`
+5. `git checkout v2.20.3`
 
 ### Docker Instance Update
 
@@ -345,7 +347,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 task backup:create
 
 # 2. Update the image tag in the .env file
-sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=2.20.2/" .env
+sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=2.20.3/" .env
 
 # 3. Pull the latest docker image
 task pull
@@ -378,6 +380,7 @@ task up
 * **classification:** write rules as specific as the classified results ([f203345](https://github.com/ts-factory/bublik-ui/commit/f20334503b8dd0c407151a8d78bfcf94fafe868c))
 * **dashboard:** open cut text cells like an issue description ([a566221](https://github.com/ts-factory/bublik-ui/commit/a56622166a71eb0d42c55079bd8a697f733a9247))
 * **dashboard:** open run comments from a button in the Notes column ([04a0635](https://github.com/ts-factory/bublik-ui/commit/04a06354963cdaf62742624a3315fa2f50727381))
+* **dashboard:** make red NOK badges a preference, off by default ([180ea7e](https://github.com/ts-factory/bublik-ui/commit/180ea7ef26d08705030f9e3db3d763b16bf15db2))
 * **history:** pick linear rows to classify them ([7b996cc](https://github.com/ts-factory/bublik-ui/commit/7b996cccd83deea35237f9e3b0a3cccd8cfe62dd))
 * **history:** pick verdict groups to classify them ([a775563](https://github.com/ts-factory/bublik-ui/commit/a775563d77380d300579933b9d6fdb5a8348915d))
 * **history:** select all listed linear rows from the popover ([f368501](https://github.com/ts-factory/bublik-ui/commit/f3685017fa3d2a6149fbfe30222da540c2b2fab4))
@@ -442,6 +445,8 @@ task up
 * **dashboard:** line up Executed percentages beside the progress icon ([d7eaf1e](https://github.com/ts-factory/bublik-ui/commit/d7eaf1ea20d4f14594740979473d79affafe8f63))
 * **dashboard:** show a cut cell whole in one card ([86166ea](https://github.com/ts-factory/bublik-ui/commit/86166ea409f26cc2bf4457618342a41a08a60010))
 * **dashboard:** show the open arrow on the hovered cell only ([388158e](https://github.com/ts-factory/bublik-ui/commit/388158ee6559a802a87654cc1ce49ae39fddf00b))
+* **dashboard:** drop the run link from a NOK of 0 ([3fac6c1](https://github.com/ts-factory/bublik-ui/commit/3fac6c17a8dd24d2b8285fc174b62ddba0248c26))
+* **dashboard:** show a NOK of 0 without an outline ([4e8040e](https://github.com/ts-factory/bublik-ui/commit/4e8040eb9981555ca8abaf66efb066a13bc9519e))
 * **history:** keep the result card's width and height steady ([626596c](https://github.com/ts-factory/bublik-ui/commit/626596cc1381a623b3b6ca115ada310dc445848d))
 * **import:** copy every column of the import log ([b5a15be](https://github.com/ts-factory/bublik-ui/commit/b5a15be2a46a99572858e8b276ab79977abc0dc3))
 * **log:** keep the layout of the legacy /log/:id/:old link ([e48c72a](https://github.com/ts-factory/bublik-ui/commit/e48c72a4665a5134bc25eebfa62345dab04c8e3d))
